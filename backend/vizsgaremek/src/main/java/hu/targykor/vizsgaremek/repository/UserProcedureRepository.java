@@ -12,7 +12,7 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class UserRepository {
+public class UserProcedureRepository {
     private final EntityManager entityManager;
 
     public User createUser(String username, String firstName, String lastName, String email, String phoneNumber, String password) {
