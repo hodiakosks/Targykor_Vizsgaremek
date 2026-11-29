@@ -279,9 +279,9 @@ BEGIN
   VALUES (usernameIN, first_nameIN, last_nameIN, emailIN, phone_numberIN, passwordIN);
 
   SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
+  FROM users
   WHERE id = LAST_INSERT_ID();
 END$$
-
 
 
 -- az összes felhasználó listája (password nincs benne)
