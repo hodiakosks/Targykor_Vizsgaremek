@@ -33,6 +33,11 @@ CREATE TABLE `users` (
   UNIQUE KEY `uq_user_username` (`username`)  
 );
 
+INSERT INTO users (username, first_name, last_name, email, phone_number, password) VALUES
+  ('teszt1', 'Kovács', 'János', 'teszt1@teszt.hu', '+36301111111', '123456'),
+  ('teszt2', 'Nagy',   'Anna',  'teszt2@teszt.hu', '+36302222222', '654321'),
+  ('teszt3', 'Tóth',   'Kata',  'teszt3@teszt.hu', NULL, '213546');
+
 DROP TABLE IF EXISTS `sessions`;
 CREATE TABLE `sessions` (
   `id` int PRIMARY KEY AUTO_INCREMENT,
@@ -54,7 +59,8 @@ CREATE TABLE `user_twofa` (
   `secret_key` varchar(255) NULL DEFAULT NULL,
   `backup_codes` varchar(1024) NULL DEFAULT NULL,
   `created_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  `deleted_at` timestamp NULL DEFAULT NULL,
+  `updated_at` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,  
+  `deleted_at` timestamp NULL DEFAULT NULL,
   `is_deleted` tinyint NULL DEFAULT 0,
   UNIQUE KEY `uq_twofa_user` (`user_id`),
   FOREIGN KEY (`user_id`) REFERENCES `users`(`id`) ON DELETE CASCADE
@@ -273,7 +279,6 @@ BEGIN
   VALUES (usernameIN, first_nameIN, last_nameIN, emailIN, phone_numberIN, passwordIN);
 
   SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
-  FROM users
   WHERE id = LAST_INSERT_ID();
 END$$
 
@@ -342,7 +347,9 @@ BEGIN
       avatar_url   = avatar_urlIN
   WHERE id = idIN AND is_deleted = 0;
 
-  SELECT ROW_COUNT() AS affected_rows;
+  SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
+  FROM users
+  WHERE id = idIN AND is_deleted = 0;
 END$$
 
 
@@ -354,7 +361,9 @@ BEGIN
   SET avatar_url = avatar_urlIN
   WHERE id = idIN AND is_deleted = 0;
 
-  SELECT ROW_COUNT() AS affected_rows;
+  SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
+  FROM users
+  WHERE id = idIN AND is_deleted = 0;
 END$$
 
 
@@ -404,7 +413,9 @@ BEGIN
   SET password = passwordIN
   WHERE id = idIN AND is_deleted = 0;
 
-  SELECT ROW_COUNT() AS affected_rows;
+  SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
+  FROM users
+  WHERE id = idIN AND is_deleted = 0;
 END$$
 
 -- szerepkör módosítása(USER, ADMIN)
@@ -415,7 +426,9 @@ BEGIN
   SET role = roleIN
   WHERE id = idIN AND is_deleted = 0;
 
-  SELECT ROW_COUNT() AS affected_rows;
+  SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
+  FROM users
+  WHERE id = idIN AND is_deleted = 0;
 END$$
 
 -- ||||||||| password_resets |||||||||
@@ -665,6 +678,75 @@ BEGIN
 END$$
 
 
+-- ||||||||| login_logs |||||||||
+
+
+-- ||||||||| categories |||||||||
+
+
+-- új kategória
+DROP PROCEDURE IF EXISTS createCategory$$
+CREATE PROCEDURE createCategory(IN nameIN VARCHAR(100))
+BEGIN
+  INSERT INTO categories (name) VALUES (nameIN);
+
+  SELECT id, name, created_at, updated_at, deleted_at, is_deleted
+  FROM categories
+  WHERE id = LAST_INSERT_ID();
+END$$
+
+-- az összes kategória 
+DROP PROCEDURE IF EXISTS getAllCategory$$
+CREATE PROCEDURE getAllCategory()
+BEGIN
+  SELECT id, name, created_at, updated_at, deleted_at, is_deleted
+  FROM categories
+  WHERE is_deleted = 0
+  ORDER BY name;
+END$$
+
+-- kategória id alapján
+DROP PROCEDURE IF EXISTS getCategoryById$$
+CREATE PROCEDURE getCategoryById(IN idIN INT)
+BEGIN
+  SELECT id, name, created_at, updated_at, deleted_at, is_deleted
+  FROM categories
+  WHERE id = idIN AND is_deleted = 0;
+END$$
+
+-- kategória átnevezése 
+DROP PROCEDURE IF EXISTS updateCategory$$
+CREATE PROCEDURE updateCategory(IN idIN INT, IN nameIN VARCHAR(100))
+BEGIN
+  UPDATE categories
+  SET name = nameIN
+  WHERE id = idIN AND is_deleted = 0;
+
+  SELECT id, name, created_at, updated_at, deleted_at, is_deleted
+  FROM categories
+  WHERE id = idIN AND is_deleted = 0;
+END$$
+
+-- kategória törlése (0 -> 1)
+DROP PROCEDURE IF EXISTS softDeleteCategory$$
+CREATE PROCEDURE softDeleteCategory(IN idIN INT)
+BEGIN
+  UPDATE categories
+  SET is_deleted = 1,
+      deleted_at = NOW()
+  WHERE id = idIN
+    AND is_deleted = 0
+    AND NOT EXISTS (
+      SELECT 1 FROM products
+      WHERE category_id = idIN AND is_deleted = 0
+    );
+
+  SELECT id, name, created_at, updated_at, deleted_at, is_deleted
+  FROM categories
+  WHERE id = idIN;
+END$$
+
+-- ||||||||| counties |||||||||
 
 
 -- ||||||||| products |||||||||
@@ -689,6 +771,8 @@ BEGIN
 END$$
 
 
+
+-- ||||||||| product_images |||||||||
 
 
 -- ||||||||| rentals |||||||||
@@ -723,6 +807,21 @@ BEGIN
     VALUES (NEW.id, OLD.status, NEW.status);
   END IF;
 END$$
+
+
+-- ||||||||| rental_status_history |||||||||
+
+
+-- ||||||||| complaints |||||||||
+
+
+-- ||||||||| notifications |||||||||
+
+
+-- ||||||||| favourites |||||||||
+
+
+-- ||||||||| reviews |||||||||
 
 
 
