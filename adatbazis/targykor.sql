@@ -746,6 +746,26 @@ BEGIN
   WHERE id = idIN;
 END$$
 
+-- kategória név alapján
+DROP PROCEDURE IF EXISTS getCategoryByName$$
+CREATE PROCEDURE getCategoryByName(IN nameIN VARCHAR(100))
+BEGIN
+  SELECT id, name, created_at, updated_at, deleted_at, is_deleted
+  FROM categories
+  WHERE name = nameIN AND is_deleted = 0;
+END$$
+
+-- van-e ilyen kategória 
+DROP PROCEDURE IF EXISTS existCategoryByName$$
+CREATE PROCEDURE existCategoryByName(IN nameIN VARCHAR(100))
+BEGIN
+  SELECT COUNT(id) AS category_count
+  FROM categories
+  WHERE name = nameIN;
+END$$
+
+
+
 -- ||||||||| counties |||||||||
 
 
