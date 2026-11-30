@@ -39,6 +39,9 @@
                 <button class="btn-primary" id="openUploadModalBtn">
                     Tárgy feltöltése
                 </button>
+                <span class="user-greeting" id="userGreeting"></span>
+                <button class="btn-secondary" id="openLoginBtn">Bejelentkezés</button>
+            </div>
             </div>
         </div>
     </header>
@@ -203,7 +206,7 @@
                     </div>
                     <div class="input-group">
                         <label>Kaució összege (Ft) *</label>
-                        <input type="number" id="upDeposit" required min="0" step="1000" placeholder="25000">
+                        <input type="number" id="upDeposit" required min="0" stfep="1000" placeholder="25000">
                     </div>
                 </div>
 
@@ -230,6 +233,53 @@
             </div>
             <div class="drawer-body" id="drawerContent">
             </div>
+        </div>
+    </div>
+
+        <!-- ===== BEJELENTKEZÉS ===== -->
+    <div class="auth-page" id="loginPage">
+        <button class="auth-close" data-auth-close title="Vissza a főoldalra">&times;</button>
+        <div class="auth-box">
+            <div class="auth-logo">
+                <img src="targykor.jpeg" alt="Tárgykör logó">
+            </div>
+            <h1 class="auth-title">Bejelentkezés</h1>
+
+            <form id="loginForm" class="auth-form">
+                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="password" id="loginPassword" placeholder="Jelszó" required>
+                <a href="#" class="auth-link" id="forgotPasswordLink">Elfelejtetted a jelszavad, vagy nem tudsz belépni?</a>
+                <p class="auth-error" id="loginError"></p>
+                <button type="submit" class="auth-btn">Bejelentkezés</button>
+            </form>
+
+            <p class="auth-text">Nincs még fiókod?</p>
+            <button type="button" class="auth-btn" id="goToRegisterBtn">Regisztráció</button>
+        </div>
+    </div>
+
+    <div class="auth-page" id="registerPage">
+        <button class="auth-close" data-auth-close title="Vissza a főoldalra">&times;</button>
+        <div class="auth-box auth-box-register">
+            <div class="auth-logo auth-logo-small">
+                <img src="targykor.jpeg" alt="Tárgykör logó">
+            </div>
+            <h1 class="auth-title">Regisztráció</h1>
+
+            <form id="registerForm" class="auth-form">
+                <input type="text" id="regFirstname" placeholder="Keresztnév" required>
+                <input type="text" id="regLastname" placeholder="Vezetéknév" required>
+                <input type="text" id="regUsername" placeholder="Felhasználónév" required minlength="3">
+                <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="password" id="regPassword" placeholder="Jelszó" required minlength="6">
+                <input type="password" id="regPasswordAgain" placeholder="Jelszó újra" required>
+                <p class="auth-error" id="registerError"></p>
+                <span class="auth-link auth-link-left">Már van fiókod?</span>
+                <div class="auth-btn-row">
+                    <button type="button" class="auth-btn" id="goToLoginBtn">Bejelentkezés</button>
+                    <button type="submit" class="auth-btn">Regisztráció</button>
+                </div>
+            </form>
         </div>
     </div>
 
