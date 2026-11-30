@@ -435,4 +435,129 @@ document.getElementById("resetFiltersBtn").addEventListener("click", () => {
     renderItems();
 }); 
 
+// ===== Bejelentkezés / Regisztráció =====
+let users = JSON.parse(localStorage.getItem("targykorUsers")) || [];
+let currentUser = JSON.parse(localStorage.getItem("targykorCurrentUser")) || null;
+
+const loginPage = document.getElementById("loginPage");
+const registerPage = document.getElementById("registerPage");
+const loginForm = document.getElementById("loginForm");
+const registerForm = document.getElementById("registerForm");
+const loginError = document.getElementById("loginError");
+const registerError = document.getElementById("registerError");
+const openLoginBtn = document.getElementById("openLoginBtn");
+const userGreeting = document.getElementById("userGreeting");
+
+function showLoginPage() {
+    registerPage.classList.remove("open");
+    loginError.textContent = "";
+    loginPage.classList.add("open");
+}
+
+function showRegisterPage() {
+    loginPage.classList.remove("open");
+    registerError.textContent = "";
+    registerPage.classList.add("open");
+}
+
+function closeAuthPages() {
+    loginPage.classList.remove("open");
+    registerPage.classList.remove("open");
+}
+
+function setCurrentUser(user) {
+    currentUser = user
+        ? { firstname: user.firstname, lastname: user.lastname, username: user.username, email: user.email }
+        : null;
+
+    if (currentUser) {
+        localStorage.setItem("targykorCurrentUser", JSON.stringify(currentUser));
+    } else {
+        localStorage.removeItem("targykorCurrentUser");
+    }
+    updateAuthUI();
+}
+
+function updateAuthUI() {
+    if (currentUser) {
+        userGreeting.textContent = `Szia, ${currentUser.username}!`;
+        openLoginBtn.textContent = "Kijelentkezés";
+    } else {
+        userGreeting.textContent = "";
+        openLoginBtn.textContent = "Bejelentkezés";
+    }
+}
+
+openLoginBtn.addEventListener("click", () => {
+    if (currentUser) {
+        setCurrentUser(null);
+        showToast("Sikeresen kijelentkeztél.");
+    } else {
+        showLoginPage();
+    }
+});
+
+document.getElementById("goToRegisterBtn").addEventListener("click", showRegisterPage);
+document.getElementById("goToLoginBtn").addEventListener("click", showLoginPage);
+document.querySelectorAll("[data-auth-close]").forEach(btn =>
+    btn.addEventListener("click", closeAuthPages)
+);
+
+document.getElementById("forgotPasswordLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    showToast("Jelszó-visszaállító linket küldtünk az email címedre.");
+});
+
+loginForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const user = users.find(u => u.email === email && u.password === password);
+    if (!user) {
+        loginError.textContent = "Hibás email cím vagy jelszó.";
+        return;
+    }
+
+    setCurrentUser(user);
+    loginForm.reset();
+    closeAuthPages();
+    showToast(`Üdv újra, ${user.firstname}! 👋`);
+});
+
+registerForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const newUser = {
+        firstname: document.getElementById("regFirstname").value.trim(),
+        lastname: document.getElementById("regLastname").value.trim(),
+        username: document.getElementById("regUsername").value.trim(),
+        email: document.getElementById("regEmail").value.trim().toLowerCase(),
+        password: document.getElementById("regPassword").value
+    };
+    const passwordAgain = document.getElementById("regPasswordAgain").value;
+
+    if (newUser.password !== passwordAgain) {
+        registerError.textContent = "A két jelszó nem egyezik.";
+        return;
+    }
+    if (users.some(u => u.email === newUser.email)) {
+        registerError.textContent = "Ezzel az email címmel már regisztráltak.";
+        return;
+    }
+    if (users.some(u => u.username.toLowerCase() === newUser.username.toLowerCase())) {
+        registerError.textContent = "Ez a felhasználónév már foglalt.";
+        return;
+    }
+
+    users.push(newUser);
+    localStorage.setItem("targykorUsers", JSON.stringify(users));
+
+    setCurrentUser(newUser);
+    registerForm.reset();
+    closeAuthPages();
+    showToast(`Sikeres regisztráció! Üdv a Tárgykörben, ${newUser.firstname}! 🎉`);
+});
+
+updateAuthUI();
+
 renderItems();
