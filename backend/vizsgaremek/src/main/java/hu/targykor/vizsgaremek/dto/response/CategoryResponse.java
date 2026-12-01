@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Setter
 @AllArgsConstructor
 @Builder
-public class CategorieResponse {
+public class CategoryResponse {
     private Integer id;
     private String name;
     private LocalDateTime createdAt;

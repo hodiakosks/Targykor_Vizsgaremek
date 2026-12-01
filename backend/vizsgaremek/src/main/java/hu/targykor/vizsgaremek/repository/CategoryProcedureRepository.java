@@ -1,6 +1,6 @@
 package hu.targykor.vizsgaremek.repository;
 
-import hu.targykor.vizsgaremek.model.Categorie;
+import hu.targykor.vizsgaremek.model.Category;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.ParameterMode;
 import jakarta.persistence.StoredProcedureQuery;
@@ -12,36 +12,36 @@ import java.util.Optional;
 
 @Repository
 @RequiredArgsConstructor
-public class CategorieProcedureRepository {
+public class CategoryProcedureRepository {
     private final EntityManager entityManager;
 
-    public Categorie createCategorie(String name) {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("createCategory", Categorie.class);
+    public Category createCategory(String name) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("createCategory", Category.class);
 
         query.registerStoredProcedureParameter(1, String.class, ParameterMode.IN);
 
         query.setParameter(1, name);
 
-        List<Categorie> result = query.getResultList();
+        List<Category> result = query.getResultList();
         return result.get(0);
     }
 
-    public List<Categorie> getAllCategorie() {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getAllCategory", Categorie.class);
+    public List<Category> getAllCategory() {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getAllCategory", Category.class);
         return query.getResultList();
     }
 
-    public Optional<Categorie> getCategorieById(Integer id) {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getCategoryById", Categorie.class);
+    public Optional<Category> getCategoryById(Integer id) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getCategoryById", Category.class);
         query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
         query.setParameter(1, id);
 
-        List<Categorie> result = query.getResultList();
+        List<Category> result = query.getResultList();
         return result.stream().findFirst();
     }
 
-    public Optional<Categorie> updateCategorie(Integer id, String name) {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("updateCategory", Categorie.class);
+    public Optional<Category> updateCategory(Integer id, String name) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("updateCategory", Category.class);
 
         query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
         query.registerStoredProcedureParameter(2, String.class, ParameterMode.IN);
@@ -49,12 +49,12 @@ public class CategorieProcedureRepository {
         query.setParameter(1, id);
         query.setParameter(2, name);
 
-        List<Categorie> result = query.getResultList();
+        List<Category> result = query.getResultList();
         return result.stream().findFirst();
     }
 
     public void softDeleteCategory(Integer id) {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("softDeleteCategory", Categorie.class);
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("softDeleteCategory", Category.class);
 
         query.registerStoredProcedureParameter(1, Integer.class, ParameterMode.IN);
         query.setParameter(1, id);
@@ -62,16 +62,16 @@ public class CategorieProcedureRepository {
         query.execute();
     }
 
-    public Optional<Categorie> getCategorieByName(String name) {
-        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getCategorieByName", Categorie.class);
+    public Optional<Category> getCategoryByName(String name) {
+        StoredProcedureQuery query = entityManager.createStoredProcedureQuery("getCategoryByName", Category.class);
         query.registerStoredProcedureParameter(1, String.class, ParameterMode.IN);
         query.setParameter(1, name);
 
-        List<Categorie> result = query.getResultList();
+        List<Category> result = query.getResultList();
         return result.stream().findFirst();
     }
 
     public boolean existsByName(String name) {
-        return getCategorieByName(name).isPresent();
+        return getCategoryByName(name).isPresent();
     }
 }
