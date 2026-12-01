@@ -342,9 +342,9 @@ BEGIN
       username = usernameIN,
       first_name = first_nameIN,
       last_name = last_nameIN,
-      avatar_url   = avatar_urlIN
+      avatar_url   = avatar_urlIN,
       email = emailIN,
-      phone_number = phone_numberIN,
+      phone_number = phone_numberIN
   WHERE id = idIN AND is_deleted = 0;
 
   SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
