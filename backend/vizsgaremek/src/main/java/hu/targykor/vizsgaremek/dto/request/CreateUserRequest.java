@@ -1,5 +1,6 @@
 package hu.targykor.vizsgaremek.dto.request;
 
+import hu.targykor.vizsgaremek.validation.StrongPassword;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -33,6 +34,6 @@ public class CreateUserRequest {
     private String phoneNumber;
 
     @NotBlank(message = "A jelszó megadása kötelező")
-    @Size(min = 6, message = "A jelszó legalább 6 karakter legyen")
+    @StrongPassword(minLength = 10)
     private String password;
 }
