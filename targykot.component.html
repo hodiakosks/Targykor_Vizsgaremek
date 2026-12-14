@@ -31,7 +31,7 @@
 
             <div class="nav-actions">
                 <button class="btn-icon" id="openFavoritesBtn" title="Kedvencek">
-                    Kedvencek:<span class="badge" id="favCountBadge">0</span>
+                    Kívánságlista:<span class="badge" id="favCountBadge">0</span>
                 </button>
                 <button class="btn-secondary" id="openBookingsBtn">
                     Foglalásaim: <span id="bookingCountBadge">1</span>
@@ -45,19 +45,6 @@
             </div>
         </div>
     </header>
-
-    <section class="hero">
-        <div class="container hero-inner">
-            <div class="hero-content">
-                <span class="hero-tag">Vásárlás helyett bérelhetsz, és pénzt kereshetsz a saját eszközeiddel!</span>        
-            </div>
-            <div class="hero-banner-card">
-                <div class="promo-badge"><h1>Kiemelt lehet a terméked!</h1></div>
-                <h3>Ha fizetsz, több embernek fogjuk ajánlani a bérbeadni kívánt terméked!</h3>
-                <div class="promo-price">500 Ft <span>/ nap</span></div>
-            </div>
-        </div>
-    </section>
 
     <section class="controls-bar">
         <div class="container controls-inner">
@@ -236,7 +223,6 @@
         </div>
     </div>
 
-        <!-- ===== BEJELENTKEZÉS ===== -->
     <div class="auth-page" id="loginPage">
         <button class="auth-close" data-auth-close title="Vissza a főoldalra">&times;</button>
         <div class="auth-box">
@@ -246,7 +232,7 @@
             <h1 class="auth-title">Bejelentkezés</h1>
 
             <form id="loginForm" class="auth-form">
-                <input type="email" id="loginEmail" placeholder="Email" required>
+                <input type="email" id="loginEmail" placeholder="Email vagy username" required>
                 <input type="password" id="loginPassword" placeholder="Jelszó" required>
                 <a href="#" class="auth-link" id="forgotPasswordLink">Elfelejtetted a jelszavad, vagy nem tudsz belépni?</a>
                 <p class="auth-error" id="loginError"></p>
@@ -271,6 +257,7 @@
                 <input type="text" id="regLastname" placeholder="Vezetéknév" required>
                 <input type="text" id="regUsername" placeholder="Felhasználónév" required minlength="3">
                 <input type="email" id="regEmail" placeholder="Email" required>
+                <input type="text" id="regPhone" placeholder="Telefonszam" required>
                 <input type="password" id="regPassword" placeholder="Jelszó" required minlength="6">
                 <input type="password" id="regPasswordAgain" placeholder="Jelszó újra" required>
                 <p class="auth-error" id="registerError"></p>
