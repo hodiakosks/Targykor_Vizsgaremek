@@ -147,19 +147,18 @@ button {
 }
 
 .btn-primary {
-
-    color: var(--dark);;
-    background-color: var(--accent);
     border: none;
-    padding: 12px 20px;
-    border-radius: 5px;
+    background: none;
+    color: var(--slate);
+    padding: 9px 9px;
+    border-radius: 7px;
+    font-size: 15px;
     font-weight: 600;
-    font-size: 14px;
 }
 
 .btn-primary:hover {
+    color: var(--primary-hover);
     border: solid var(--accent) 2px;
-    transform: translateY(-1px);
 }
 
 .btn-secondary {
@@ -850,7 +849,6 @@ s
     animation: slideIn 0.25s ease;
 }
 
-/* ===== Bejelentkezés / Regisztráció ===== */
 .user-greeting {
     font-weight: 600;
     font-size: 14px;
