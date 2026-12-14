@@ -324,6 +324,15 @@ BEGIN
   WHERE email = emailIN AND is_deleted = 0;
 END$$
 
+DROP PROCEDURE IF EXISTS getUserByLogin$$
+CREATE PROCEDURE getUserByLogin(IN loginIN VARCHAR(100))
+BEGIN
+  SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
+  FROM users
+  WHERE (username = loginIN OR email = loginIN) AND is_deleted = 0;
+END$$
+
+
 
 -- profil módosítása
 DROP PROCEDURE IF EXISTS updateUser$$
@@ -432,7 +441,6 @@ BEGIN
 END$$
 
 -- ||||||||| password_resets |||||||||
-
 -- jelszó visszaállító kód mentése
 DROP PROCEDURE IF EXISTS createPasswordReset$$
 CREATE PROCEDURE createPasswordReset(
