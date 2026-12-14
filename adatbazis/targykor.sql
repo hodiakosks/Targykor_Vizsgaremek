@@ -732,8 +732,7 @@ DROP PROCEDURE IF EXISTS softDeleteCategory$$
 CREATE PROCEDURE softDeleteCategory(IN idIN INT)
 BEGIN
   UPDATE categories
-  SET is_deleted = 1,
-      deleted_at = NOW()
+  SET is_deleted = 1, deleted_at = NOW()
   WHERE id = idIN
     AND is_deleted = 0
     AND NOT EXISTS (
