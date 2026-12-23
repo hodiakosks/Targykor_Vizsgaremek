@@ -325,7 +325,7 @@ BEGIN
 END$$
 
 DROP PROCEDURE IF EXISTS getUserByLogin$$
-CREATE PROCEDURE getUserByLogin(IN loginIN VARCHAR(100))
+CREATE PROCEDURE getUserByLogin(IN loginIN VARCHAR(255))
 BEGIN
   SELECT id, username, first_name, last_name, avatar_url, email, phone_number, password, role, email_verified_at, last_login, failed_login_attempts, locked_until, created_at, updated_at, deleted_at, is_deleted
   FROM users
@@ -742,8 +742,7 @@ DROP PROCEDURE IF EXISTS softDeleteCategory$$
 CREATE PROCEDURE softDeleteCategory(IN idIN INT)
 BEGIN
   UPDATE categories
-  SET is_deleted = 1,
-      deleted_at = NOW()
+  SET is_deleted = 1, deleted_at = NOW()
   WHERE id = idIN
     AND is_deleted = 0
     AND NOT EXISTS (
