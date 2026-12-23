@@ -341,9 +341,10 @@ CREATE PROCEDURE updateUser(
   IN usernameIN VARCHAR(100),
   IN first_nameIN VARCHAR(50),
   IN last_nameIN VARCHAR(50),
+  IN avatar_urlIN VARCHAR(255),
   IN emailIN VARCHAR(255),
-  IN phone_numberIN VARCHAR(50),
-  IN avatar_urlIN VARCHAR(255)
+  IN phone_numberIN VARCHAR(50)
+
 )
 BEGIN
   UPDATE users
@@ -575,9 +576,10 @@ BEGIN
   INSERT INTO user_twofa (user_id, secret_key, backup_codes)
   VALUES (user_idIN, secret_keyIN, backup_codesIN)
   ON DUPLICATE KEY UPDATE
+    is_enabled = 0,
     secret_key = secret_keyIN,
-    backup_codes = backup_codesIN,
-    is_enabled = 0;
+    backup_codes = backup_codesIN;
+
 
   SELECT ROW_COUNT() AS affected_rows;
 END$$
@@ -809,11 +811,10 @@ END$$
 DROP PROCEDURE IF EXISTS countActiveRentalByUser$$
 CREATE PROCEDURE countActiveRentalByUser(IN idIN INT)
 BEGIN
-  SELECT COUNT(*) AS active_count
+  SELECT COUNT(rentals.id) AS active_count
   FROM rentals
   JOIN products ON products.id = rentals.product_id
-  WHERE (rentals.user_id = idIN OR products.user_id = idIN)
-    AND rentals.status IN ('pending', 'approved', 'active');
+  WHERE (rentals.user_id = idIN OR products.user_id = idIN) AND rentals.status IN ('pending', 'approved', 'active');
 END$$
 
 -- trigger, a rental_status_history táblába írják be automatikusan 
